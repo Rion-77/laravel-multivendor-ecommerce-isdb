@@ -8,6 +8,11 @@ import { add, list, quantity, remove, total, destroy } from "cart-localstorage";
 
 const cartItemCounter = document.querySelector(".cart-item-counter");
 const itemshiddenInput = document.querySelector("input[name='order_items']");
+const productAddedToastElement = document.querySelector("#product-added-toast");
+const productAddedToastMessage = document.querySelector(".product-added-toast-message");
+const productAddedToast = new window.bootstrap.Toast(productAddedToastElement, {
+    delay: 2000,
+});
 
 // Cart Item Counter and display counter
 function resetCounter() {
@@ -32,6 +37,8 @@ document.addEventListener("click", (event) => {
     }
 
     resetCounter();
+    productAddedToastMessage.textContent = `${product.name} added to cart.`;
+    productAddedToast.show();
 });
 
 // ////////////////////////////////////////////////////

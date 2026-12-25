@@ -1,10 +1,9 @@
-@props(['product'])
-
+@props(['product', 'price' => null])
 @php
     $product_data = json_encode([
         'id' => $product->id,
         'name' => $product->name,
-        'price' => $product->base_price,
+        'price' => $price ?? $product->base_price,
         'image' => $product->hasMedia('product_image')
             ? $product->getFirstMediaUrl('product_image', 'thumbnail')
             : 'https://placehold.net/400x400.png',

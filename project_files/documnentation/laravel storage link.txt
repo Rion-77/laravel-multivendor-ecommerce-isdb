@@ -45,3 +45,8 @@ The [public/storage] link has been connected to
 
 
 Important: Before running Step 4, share the output of ls -la with me. I want to verify your directory structure first so we don't accidentally create the symlink in the wrong location.
+
+******************************************
+If the entire public folder is replaced run these commands:
+mv public/storage public/storage_old
+php artisan storage:link

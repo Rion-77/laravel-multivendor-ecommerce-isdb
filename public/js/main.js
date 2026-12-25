@@ -48,7 +48,7 @@
         center: false,
         dots: true,
         loop: true,
-        margin: 25,
+        margin: 14,
         nav: true,
         navText: [
             '<i class="bi bi-arrow-left"></i>',
@@ -69,7 +69,7 @@
                 items: 3,
             },
             1200: {
-                items: 4,
+                items: 5,
             },
         },
     });

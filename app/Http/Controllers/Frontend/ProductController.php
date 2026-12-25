@@ -28,7 +28,8 @@ class ProductController extends Controller
                     $query->where('base_price', '<=', $value);
                 })
             )
-            ->paginate(9)
+            ->allowedSorts('base_price')
+            ->paginate(12)
             ->appends(request()->query());
         $categories = Category::withCount('products')->get();
         return view('frontend.products.index', compact('products', 'categories'));

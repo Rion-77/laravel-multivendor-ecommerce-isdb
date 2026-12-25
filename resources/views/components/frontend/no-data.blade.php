@@ -1,3 +1,3 @@
-@props('text' => 'No data found...')
+@props(['text' => 'No data found...'])
 
 <p>{{$text}}</p>

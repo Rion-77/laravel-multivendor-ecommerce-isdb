@@ -3,18 +3,6 @@
 @section('title', 'Checkout')
 
 @section('content')
-    <!-- Single Page Header start -->
-    <div class="container-fluid page-header py-5">
-        <h1 class="text-center text-white display-6">Checkout</h1>
-        <ol class="breadcrumb justify-content-center mb-0">
-            <li class="breadcrumb-item"><a href="#">Home</a></li>
-            <li class="breadcrumb-item"><a href="#">Pages</a></li>
-            <li class="breadcrumb-item active text-white">Checkout</li>
-        </ol>
-    </div>
-    <!-- Single Page Header End -->
-
-
     <!-- Checkout Page Start -->
     <div class="container-fluid py-5">
         <div class="container py-5">
@@ -60,7 +48,7 @@
                             <h5 class="mt-3">Shipping Details</h5>
 
 
-                            <div class="form-item" id="savedAddressBlock" style="display:none;">
+                            <div class="form-item" id="savedAddressBlock">
                                 <label class="form-label my-3">Saved Address</label>
                                 <select class="form-control" name="shipping_address_id">
                                     <option value="">-- Enter a new address --</option>
@@ -75,7 +63,7 @@
                         </div> --}}
 
 
-                            {{-- <div id="recipientBlock" style="display:none;">
+                            {{-- <div id="recipientBlock">
                             <div class="form-item">
                                 <label class="form-label my-3">Recipient Name<sup>*</sup></label>
                                 <input type="text" class="form-control" name="shipping_recipient_name"
@@ -125,7 +113,7 @@
                                                 <th scope="row">
                                                     <div class="d-flex align-items-center mt-2">
                                                         <img src="img/vegetable-item-2.jpg" class="img-fluid rounded-circle"
-                                                            style="width:56px;height:56px;" alt="">
+                                                            class="checkout-product-image" alt="">
                                                     </div>
                                                 </th>
                                                 <td class="py-2">Awesome Brocoli</td>
@@ -228,9 +216,8 @@
                 </form>
             </div>
             <div class="empty-checkout-message py-5">
-                <div class="text-center bg-light rounded p-4 p-md-5 mx-auto" style="max-width: 720px;">
-                    <span class="d-inline-flex align-items-center justify-content-center rounded-circle bg-white text-primary shadow-sm mb-3"
-                        style="width: 80px; height: 80px;">
+                <div class="text-center bg-light rounded p-4 p-md-5 mx-auto empty-state-card">
+                    <span class="d-inline-flex align-items-center justify-content-center rounded-circle bg-white text-primary shadow-sm mb-3 empty-state-icon">
                         <i class="fas fa-shopping-basket fa-2x" aria-hidden="true"></i>
                     </span>
                     <h2 class="h3 mb-2">Your cart is waiting</h2>

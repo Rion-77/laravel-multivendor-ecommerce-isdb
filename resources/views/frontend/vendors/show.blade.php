@@ -1,27 +1,15 @@
 @extends('frontend.layouts.app')
 
 @section('content')
-    <!-- Single Page Header start -->
-    <div class="container-fluid page-header py-5">
-        <h1 class="text-center text-white display-6">Vendor Store</h1>
-        <ol class="breadcrumb justify-content-center mb-0">
-            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
-            <li class="breadcrumb-item"><a href="vendors.html">Vendors</a></li>
-            <li class="breadcrumb-item active text-white">Green Valley Farms</li>
-        </ol>
-    </div>
-    <!-- Single Page Header End -->
-
-
     <!-- Vendor Storefront Start -->
-    <div class="container-fluid py-5">
+    <div class="container-fluid">
         <div class="container py-5">
             <div class="position-relative mb-5">
                 {{-- <img src="img/banner-fruits.jpg" class="vendor-banner" alt=""> --}}
                 <div class="d-flex flex-wrap align-items-center justify-content-between px-3">
                     <div class="d-flex align-items-center">
                         <img src="{{ $vendor->hasMedia('shop_logo') ? $vendor->getFirstMediaUrl('shop_logo', 'logo') : 'https://picsum.photos/200/200' }}"
-                            class="vendor-profile-logo" alt="" style="margin-top: 0;">
+                            class="vendor-profile-logo" alt="">
                         <div class="ms-4 mb-2">
                             <h2 class="mb-1">{{ $vendor->shop_name }}<i class="fas fa-check-circle vendor-badge-verified"
                                     title="Verified Vendor"></i></h2>
@@ -39,7 +27,7 @@
                            
                             
                                 <div class="stat-pill">
-                                    <h3>4.5 <i class="fas fa-star text-secondary" style="font-size: 18px;"></i></h3>
+                                    <h3>4.5 <i class="fas fa-star text-secondary vendor-rating-icon"></i></h3>
                                     <p class="mb-0">1,240 Ratings</p>
                                 </div>
                             
@@ -64,14 +52,14 @@
             </nav>
             <div class="tab-content">
                 <div class="tab-pane active" id="nav-products" role="tabpanel">
-                    <div class="row g-4">
+                    <div class="market-product-grid">
                         {{-- <div class="col-md-6 col-lg-4 col-xl-3">
                             <div class="rounded position-relative fruite-item">
                                 <div class="fruite-img">
                                     <img src="img/fruite-item-1.jpg" class="img-fluid w-100 rounded-top" alt="">
                                 </div>
                                 <div class="text-white bg-secondary px-3 py-1 rounded position-absolute"
-                                    style="top: 10px; left: 10px;">Fruits</div>
+                                    class="vendor-product-badge">Fruits</div>
                                 <div class="p-4 border border-secondary border-top-0 rounded-bottom">
                                     <h4>Oranges</h4>
                                     <p>Fresh oranges, hand-picked and quality checked by Green Valley Farms.</p>
@@ -85,7 +73,7 @@
                             </div>
                         </div> --}}
                         @forelse ($products as $product)
-                            <x-frontend.products.card :product="$product" class="col-md-6 col-lg-6 col-xl-4" />
+                            <x-frontend.products.market-card :product="$product" />
                         @empty
                             <x-frontend.no-data text="No products found..." />
                         @endforelse
@@ -106,10 +94,10 @@
                 </div>
                 <div class="tab-pane" id="nav-vendor-reviews" role="tabpanel">
                     <div class="d-flex">
-                        <img src="img/avatar.jpg" class="img-fluid rounded-circle p-3" style="width: 100px; height: 100px;"
+                        <img src="{{ asset('img/avatar.jpg') }}" class="img-fluid rounded-circle p-3 vendor-review-avatar"
                             alt="">
                         <div class="">
-                            <p class="mb-2" style="font-size: 14px;">April 12, 2026</p>
+                            <p class="mb-2 vendor-review-date">April 12, 2026</p>
                             <div class="d-flex justify-content-between">
                                 <h5>Jason Smith</h5>
                                 <div class="d-flex mb-3">
@@ -123,10 +111,10 @@
                         </div>
                     </div>
                     <div class="d-flex">
-                        <img src="img/avatar.jpg" class="img-fluid rounded-circle p-3" style="width: 100px; height: 100px;"
+                        <img src="{{ asset('img/avatar.jpg') }}" class="img-fluid rounded-circle p-3 vendor-review-avatar"
                             alt="">
                         <div class="">
-                            <p class="mb-2" style="font-size: 14px;">March 28, 2026</p>
+                            <p class="mb-2 vendor-review-date">March 28, 2026</p>
                             <div class="d-flex justify-content-between">
                                 <h5>Sam Peters</h5>
                                 <div class="d-flex mb-3">

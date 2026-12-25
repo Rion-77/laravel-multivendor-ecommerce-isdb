@@ -2,322 +2,273 @@
 
 @section('title', $product->name)
 
-@section('styles')
-    <style>
-        input::-webkit-outer-spin-button,
-        input::-webkit-inner-spin-button {
-            -webkit-appearance: none;
-            margin: 0;
-        }
 
-        /* Firefox */
-        input[type=number] {
-            -moz-appearance: textfield;
-        }
-    </style>
-@endsection
 
 @section('content')
-    <!-- Single Page Header start -->
-    <div class="container-fluid page-header py-5">
-        <h1 class="text-center text-white display-6">Shop Detail</h1>
-        <ol class="breadcrumb justify-content-center mb-0">
-            <li class="breadcrumb-item"><a href="#">Home</a></li>
-            <li class="breadcrumb-item"><a href="#">Pages</a></li>
-            <li class="breadcrumb-item active text-white">Shop Detail</li>
-        </ol>
-    </div>
-    <!-- Single Page Header End -->
+    @php
+        $productImages = $product->getMedia('product_image');
+        $mainProductImage = $productImages->first();
+        $basePrice = (float) $product->base_price;
+        $offerPrice = (float) $product->offer_price;
+        $hasOffer = $basePrice > 0 && $offerPrice > 0 && $offerPrice < $basePrice;
+        $displayPrice = $hasOffer ? $offerPrice : $basePrice;
+    @endphp
 
+    <main class="container product-detail">
+        <nav class="product-detail-breadcrumb" aria-label="Breadcrumb">
+            <a href="{{ route('homepage') }}">Home</a>
+            <span class="mx-1 text-muted">›</span>
+            <span class="text-muted">Product Details</span>
+        </nav>
 
-    <!-- Single Product Start -->
-    <div class="container-fluid py-5 mt-5">
-        <div class="container py-5">
-            <div class="row g-4 mb-5">
-                <div class="col-lg-8 col-xl-9">
-                    <div class="row g-4">
-                        <div class="col-lg-6">
-                            <div class="border rounded">
-                                <a href="#">
-                                    @if ($product->hasMedia('product_image'))
-                                        <img src="{{ $product->getFirstMediaUrl('product_image') }}"
-                                            class="img-fluid rounded" alt="">
-                                    @else
-                                        <img src="https://picsum.photos/500/{{ $product->id + 500 }}"
-                                            class="img-fluid rounded">
-                                    @endif
-                                </a>
-                            </div>
-                        </div>
-                        <div class="col-lg-6">
-                            <h4 class="fw-bold mb-3">{{ $product->name }}</h4>
-                            <p class="mb-3">Category: {{ $product->category->name }}</p>
-                            <div class="sold-by mb-2"><i class="fas fa-store me-1"></i>Sold by <a
-                                    href="vendor-detail.html">{{ $product->vendor->shop_name }}</a> <span
-                                    class="text-primary ms-1"><i class="fas fa-check-circle"></i> Verified Vendor</span>
-                            </div>
-                            <h5 class="fw-bold mb-3">{{ (int) $product->base_price }}tk</h5>
-                            <div class="d-flex mb-4">
-                                <i class="fa fa-star text-secondary"></i>
-                                <i class="fa fa-star text-secondary"></i>
-                                <i class="fa fa-star text-secondary"></i>
-                                <i class="fa fa-star text-secondary"></i>
-                                <i class="fa fa-star"></i>
-                            </div>
-                            <p class="mb-4">
-                                {{ $product->description }}
-                            </p>
-                            <div class="input-group quantity mb-5" style="width: 100px;">
-                                <div class="input-group-btn">
-                                    <button class="btn btn-sm btn-minus rounded-circle bg-light border">
-                                        <i class="fa fa-minus"></i>
-                                    </button>
-                                </div>
-                                <input type="number"
-                                    class="form-control form-control-sm text-center border-0 cart-item-input"
-                                    value="1">
-                                <div class="input-group-btn">
-                                    <button class="btn btn-sm btn-plus rounded-circle bg-light border">
-                                        <i class="fa fa-plus"></i>
-                                    </button>
-                                </div>
-                            </div>
-                            <!-- Add to Cart Button -->
-                            <x-frontend.buttons.add-to-card :product="$product" />
-                        </div>
-                        <div class="col-lg-12">
-                            <nav>
-                                <div class="nav nav-tabs mb-3">
-                                    <button class="nav-link active border-white border-bottom-0" type="button"
-                                        role="tab" id="nav-about-tab" data-bs-toggle="tab" data-bs-target="#nav-about"
-                                        aria-controls="nav-about" aria-selected="true">Description</button>
-                                    <button class="nav-link border-white border-bottom-0" type="button" role="tab"
-                                        id="nav-mission-tab" data-bs-toggle="tab" data-bs-target="#nav-mission"
-                                        aria-controls="nav-mission" aria-selected="false">Reviews</button>
-                                </div>
-                            </nav>
-                            <div class="tab-content mb-5">
-                                <div class="tab-pane active" id="nav-about" role="tabpanel" aria-labelledby="nav-about-tab">
-                                    {{ $product->description }}
-                                </div>
-                                <div class="tab-pane" id="nav-mission" role="tabpanel" aria-labelledby="nav-mission-tab">
-                                    <div class="d-flex">
-                                        <img src="{{ asset('img/avatar.jpg') }}" class="img-fluid rounded-circle p-3"
-                                            style="width: 100px; height: 100px;" alt="">
-                                        <div class="">
-                                            <p class="mb-2" style="font-size: 14px;">April 12, 2024</p>
-                                            <div class="d-flex justify-content-between">
-                                                <h5>Jason Smith</h5>
-                                                <div class="d-flex mb-3">
-                                                    <i class="fa fa-star text-secondary"></i>
-                                                    <i class="fa fa-star text-secondary"></i>
-                                                    <i class="fa fa-star text-secondary"></i>
-                                                    <i class="fa fa-star text-secondary"></i>
-                                                    <i class="fa fa-star"></i>
-                                                </div>
-                                            </div>
-                                            <p>The generated Lorem Ipsum is therefore always free from repetition injected
-                                                humour, or non-characteristic
-                                                words etc. Susp endisse ultricies nisi vel quam suscipit </p>
-                                        </div>
-                                    </div>
-                                    <div class="d-flex">
-                                        <img src="{{ asset('img/avatar.jpg') }}" class="img-fluid rounded-circle p-3"
-                                            style="width: 100px; height: 100px;" alt="">
-                                        <div class="">
-                                            <p class="mb-2" style="font-size: 14px;">April 12, 2024</p>
-                                            <div class="d-flex justify-content-between">
-                                                <h5>Sam Peters</h5>
-                                                <div class="d-flex mb-3">
-                                                    <i class="fa fa-star text-secondary"></i>
-                                                    <i class="fa fa-star text-secondary"></i>
-                                                    <i class="fa fa-star text-secondary"></i>
-                                                    <i class="fa fa-star"></i>
-                                                    <i class="fa fa-star"></i>
-                                                </div>
-                                            </div>
-                                            <p class="text-dark">The generated Lorem Ipsum is therefore always free from
-                                                repetition injected humour, or non-characteristic
-                                                words etc. Susp endisse ultricies nisi vel quam suscipit </p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="tab-pane" id="nav-vision" role="tabpanel">
-                                    <p class="text-dark">Tempor erat elitr rebum at clita. Diam dolor diam ipsum et tempor
-                                        sit. Aliqu diam
-                                        amet diam et eos labore. 3</p>
-                                    <p class="mb-0">Diam dolor diam ipsum et tempor sit. Aliqu diam amet diam et eos
-                                        labore.
-                                        Clita erat ipsum et lorem et sit</p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-12">
-                            <form action="#">
-                                <h4 class="mb-5 fw-bold">Leave a Reply</h4>
-                                <div class="row g-4">
-                                    <div class="col-lg-6">
-                                        <div class="border-bottom rounded">
-                                            <input type="text" class="form-control border-0 me-4"
-                                                placeholder="Yur Name *">
-                                        </div>
-                                    </div>
-                                    <div class="col-lg-6">
-                                        <div class="border-bottom rounded">
-                                            <input type="email" class="form-control border-0"
-                                                placeholder="Your Email *">
-                                        </div>
-                                    </div>
-                                    <div class="col-lg-12">
-                                        <div class="border-bottom rounded my-4">
-                                            <textarea name="" id="" class="form-control border-0" cols="30" rows="8"
-                                                placeholder="Your Review *" spellcheck="false"></textarea>
-                                        </div>
-                                    </div>
-                                    <div class="col-lg-12">
-                                        <div class="d-flex justify-content-between py-3 mb-5">
-                                            <div class="d-flex align-items-center">
-                                                <p class="mb-0 me-3">Please rate:</p>
-                                                <div class="d-flex align-items-center" style="font-size: 12px;">
-                                                    <i class="fa fa-star text-muted"></i>
-                                                    <i class="fa fa-star"></i>
-                                                    <i class="fa fa-star"></i>
-                                                    <i class="fa fa-star"></i>
-                                                    <i class="fa fa-star"></i>
-                                                </div>
-                                            </div>
-                                            <a href="#"
-                                                class="btn border border-secondary text-primary rounded-pill px-4 py-3">
-                                                Post Comment</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </form>
-                        </div>
+        <div class="product-detail-grid">
+            <div class="product-gallery">
+                @if ($productImages->count() > 1)
+                    <div class="product-gallery-thumbnails" aria-label="Product image gallery">
+                        @foreach ($productImages as $image)
+                            <button type="button"
+                                class="product-gallery-thumbnail {{ $loop->first ? 'is-active' : '' }}"
+                                data-product-image="{{ $image->getUrl() }}"
+                                aria-label="Show product image {{ $loop->iteration }}"
+                                aria-pressed="{{ $loop->first ? 'true' : 'false' }}">
+                                <img src="{{ $image->getUrl('thumbnail') }}" alt="">
+                            </button>
+                        @endforeach
                     </div>
-                </div>
-                <div class="col-lg-4 col-xl-3">
-                    <div class="row g-4 fruite">
-                        <div class="col-lg-12">
-                            <div class="input-group w-100 mx-auto d-flex mb-4">
-                                <input type="search" class="form-control p-3" placeholder="keywords"
-                                    aria-describedby="search-icon-1">
-                                <span id="search-icon-1" class="input-group-text p-3"><i class="fa fa-search"></i></span>
-                            </div>
-                            <!-- Vendor Card -->
-                            {{-- <div class="vendor-card mb-4">
-                                <img src="{{ asset('img/baner-1.png') }}" class="vendor-cover" alt="">
-                                <div class="text-center px-3 pb-4">
-                                    <img src="{{ asset('img/testimonial-1.jpg') }}" class="vendor-logo mb-2"
-                                        alt="">
-                                    <h5 class="mb-0">Green Valley Farms <i
-                                            class="fas fa-check-circle vendor-badge-verified" title="Verified Vendor"></i>
-                                    </h5>
-                                    <div class="rating d-flex justify-content-center my-2">
-                                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                            class="fas fa-star"></i><i class="fas fa-star"></i><i
-                                            class="fas fa-star-half-alt"></i>
-                                        <span class="rating-count">(4.5)</span>
-                                    </div>
-                                    <p class="vendor-stats mb-3">128 Products &bull; 98% Positive Rating</p>
-                                    <a href="vendor-detail.html"
-                                        class="btn btn-primary rounded-pill px-4 py-2 text-white w-100">Visit Store</a>
-                                </div>
-                            </div> --}}
-                            <x-frontend.vendor-card :vendor="$vendor" class="col-12 mb-4" />
-                            <!-- Categories -->
-                            <div class="mb-4">
-                                <h4>Categories</h4>
-                                <ul class="list-unstyled fruite-categorie">
-                                    <li>
-                                        <div class="d-flex justify-content-between fruite-name">
-                                            <a href="#"><i class="fas fa-apple-alt me-2"></i>Apples</a>
-                                            <span>(3)</span>
-                                        </div>
-                                    </li>
-                                    <li>
-                                        <div class="d-flex justify-content-between fruite-name">
-                                            <a href="#"><i class="fas fa-apple-alt me-2"></i>Oranges</a>
-                                            <span>(5)</span>
-                                        </div>
-                                    </li>
-                                    <li>
-                                        <div class="d-flex justify-content-between fruite-name">
-                                            <a href="#"><i class="fas fa-apple-alt me-2"></i>Strawbery</a>
-                                            <span>(2)</span>
-                                        </div>
-                                    </li>
-                                    <li>
-                                        <div class="d-flex justify-content-between fruite-name">
-                                            <a href="#"><i class="fas fa-apple-alt me-2"></i>Banana</a>
-                                            <span>(8)</span>
-                                        </div>
-                                    </li>
-                                    <li>
-                                        <div class="d-flex justify-content-between fruite-name">
-                                            <a href="#"><i class="fas fa-apple-alt me-2"></i>Pumpkin</a>
-                                            <span>(5)</span>
-                                        </div>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-                        <!-- Featured Products -->
-                        <div class="col-lg-12">
-                            <h4 class="mb-4">Featured products</h4>
-                            @forelse ($featured_products as $product)
-                                <div class="d-flex align-items-center justify-content-start">
-                                    <div class="rounded" style="width: 100px; height: 100px;">
-                                        @if ($product->hasMedia('product_image'))
-                                            <img src="{{ $product->getFirstMediaUrl('product_image', 'thumbnail') }}"
-                                                class="img-fluid rounded" alt="Image">
-                                        @else
-                                            <img src="https://picsum.photos/130/{{ $product->id + 100 }}"
-                                                class="img-fluid rounded" alt="Image">
-                                        @endif
-
-                                    </div>
-                                    <div>
-                                        <a href="{{ route('frontend.products.index', $product) }}">
-                                            <h6 class="mb-2">{{ $product->name }}</h6>
-                                        </a>
-                                        <div class="d-flex mb-2">
-                                            <i class="fa fa-star text-secondary"></i>
-                                            <i class="fa fa-star text-secondary"></i>
-                                            <i class="fa fa-star text-secondary"></i>
-                                            <i class="fa fa-star text-secondary"></i>
-                                            <i class="fa fa-star"></i>
-                                        </div>
-                                        <div class="d-flex mb-2">
-                                            <h5 class="fw-bold me-2">{{ (int) $product->offer_price }}৳</h5>
-                                            <h5 class="text-danger text-decoration-line-through">
-                                                {{ (int) $product->base_price }}৳</h5>
-                                        </div>
-                                    </div>
-                                </div>
-                            @empty
-                                <x-frontend.no-data text="No products found..." />
-                            @endforelse
-
-                        </div>
-
-                    </div>
+                @endif
+                <div class="product-gallery-main">
+                    <img id="product-main-image"
+                        src="{{ $mainProductImage ? $mainProductImage->getUrl() : $product->getFirstMediaUrl('product_image') }}"
+                        alt="{{ $product->name }}">
                 </div>
             </div>
-            <!-- Related Products -->
-            <h1 class="fw-bold mb-0">Related products</h1>
+
+            <aside class="product-purchase-column">
+                <div class="product-purchase-sticky">
+                    <section class="product-purchase-card" aria-label="Purchase options and seller information">
+                        <div class="product-price-card">
+                            <div class="product-price-card-heading">
+                                <span class="product-price-current">৳{{ number_format($displayPrice, 0) }}</span>
+                                @if ($hasOffer)
+                                    <del class="product-price-old ms-2">৳{{ number_format($basePrice, 0) }}</del>
+                                @endif
+                            </div>
+                            <div class="product-price-card-body">
+                                <div class="d-flex align-items-center justify-content-center product-purchase-actions gap-2">
+                                    <div class="input-group quantity product-detail-quantity">
+                                        <button type="button" class="btn btn-sm btn-minus bg-white border"
+                                            aria-label="Decrease quantity"><i class="fa fa-minus"></i></button>
+                                        <input type="number" min="1" value="1"
+                                            class="form-control form-control-sm text-center cart-item-input" aria-label="Quantity">
+                                        <button type="button" class="btn btn-sm btn-plus bg-white border"
+                                            aria-label="Increase quantity"><i class="fa fa-plus"></i></button>
+                                    </div>
+                                    <x-frontend.buttons.add-to-card :product="$product" :price="$displayPrice" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-detail-vendor small">
+                            <div class="d-flex align-items-center mb-2">
+                                <i class="fas fa-store text-primary me-2"></i>
+                                    <span>Sold by
+                                        <a href="{{ route('frontend.vendors.show', $vendor) }}" class="text-decoration-none">
+                                            <strong>{{ $vendor->shop_name }}</strong>
+                                        </a>
+                                    </span>
+                            </div>
+                            @if ($product->category)
+                                <div class="mb-1">
+                                    <a href="{{ route('frontend.products.index', ['filter' => ['category_id' => $product->category->id]]) }}"
+                                        class="d-inline-flex align-items-center text-decoration-none">
+                                        <img class="category-icon me-2" src="{{ $product->category->icon_url }}" alt="">
+                                        <span>{{ $product->category->name }}</span>
+                                    </a>
+                                </div>
+                            @endif
+                            @if ($product->brand)
+                                <div><i class="fas fa-certificate text-primary me-2"></i>{{ $product->brand->name }}</div>
+                            @endif
+                            <div class="d-flex align-items-center mt-2 pt-2 border-top">
+                                <i class="fas fa-money-bill-wave text-primary me-2" aria-hidden="true"></i>
+                                <span>Cash on delivery charge</span>
+                                <strong class="ms-auto text-primary">৳120</strong>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </aside>
+
+            <section class="product-detail-summary">
+                <div class="d-flex align-items-start justify-content-between gap-2">
+                    <div>
+                        <h1 class="mb-1">{{ $product->name }}</h1>
+                        <div class="product-detail-rating" aria-label="Product rating">
+                            @for ($star = 0; $star < 5; $star++)
+                                <i class="fas fa-star" aria-hidden="true"></i>
+                            @endfor
+                        </div>
+                    </div>
+                    <i class="far fa-heart product-detail-favorite" aria-hidden="true"></i>
+                </div>
+
+                <table class="product-detail-specs mt-3">
+                    <tbody>
+                        @if ($product->category)
+                            <tr>
+                                <th>Category</th>
+                                <td>
+                                    <a href="{{ route('frontend.products.index', ['filter' => ['category_id' => $product->category->id]]) }}"
+                                        class="text-decoration-none">{{ $product->category->name }}</a>
+                                </td>
+                            </tr>
+                        @endif
+                        @if ($product->brand)
+                            <tr>
+                                <th>Brand</th>
+                                <td>{{ $product->brand->name }}</td>
+                            </tr>
+                        @endif
+                        <tr>
+                            <th>Sold by</th>
+                            <td>
+                                <a href="{{ route('frontend.vendors.show', $vendor) }}"
+                                    class="text-decoration-none">{{ $vendor->shop_name }}</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>Product ID</th>
+                            <td>{{ $product->id }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="mt-3">
+                    <span class="small fw-semibold">Share this product</span>
+                    <div class="d-flex align-items-center gap-2 mt-2">
+                        <button type="button" class="btn btn-sm btn-light product-copy-link"
+                            aria-label="Copy product link" title="Copy link">
+                            <i class="far fa-copy"></i>
+                        </button>
+                        <a class="btn btn-sm btn-success text-white"
+                            href="https://wa.me/?text={{ urlencode($product->name . ' ' . url()->current()) }}"
+                            target="_blank" rel="noopener" aria-label="Share on WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a class="btn btn-sm btn-primary text-white"
+                            href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode(url()->current()) }}"
+                            target="_blank" rel="noopener" aria-label="Share on Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <span class="small text-muted" id="product-share-status" aria-live="polite"></span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="product-detail-tabs">
+                <nav class="nav nav-tabs" aria-label="Product information">
+                    <button class="nav-link active" id="product-description-tab" data-bs-toggle="tab"
+                        data-bs-target="#product-description" type="button" role="tab"
+                        aria-controls="product-description" aria-selected="true">Product Description</button>
+                    <button class="nav-link" id="product-reviews-tab" data-bs-toggle="tab"
+                        data-bs-target="#product-reviews" type="button" role="tab"
+                        aria-controls="product-reviews" aria-selected="false">Reviews</button>
+                </nav>
+                <div class="tab-content">
+                    <div class="tab-pane fade show active" id="product-description" role="tabpanel"
+                        aria-labelledby="product-description-tab">
+                        <h5 class="fw-bold">Details</h5>
+                        <p class="mb-0">{{ $product->description }}</p>
+                    </div>
+                    <div class="tab-pane fade" id="product-reviews" role="tabpanel"
+                        aria-labelledby="product-reviews-tab">
+                        <h5 class="fw-bold">Reviews</h5>
+                        <p class="mb-0">There are no reviews to display yet.</p>
+
+                        <form action="#" class="mt-4">
+                            <h5 class="fw-bold mb-4">Leave a Reply</h5>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <input type="text" name="name" class="form-control"
+                                        placeholder="Your Name *" aria-label="Your name">
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="email" name="email" class="form-control"
+                                        placeholder="Your Email *" aria-label="Your email">
+                                </div>
+                                <div class="col-12">
+                                    <textarea name="review" class="form-control" rows="5"
+                                        placeholder="Your Review *" aria-label="Your review"></textarea>
+                                </div>
+                                <div class="col-12 d-flex align-items-center justify-content-between">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span>Please rate:</span>
+                                        <span class="text-secondary" aria-label="5 star rating">
+                                            @for ($star = 0; $star < 5; $star++)
+                                                <i class="fa fa-star"></i>
+                                            @endfor
+                                        </span>
+                                    </div>
+                                    <button type="button" class="btn border border-secondary text-primary rounded-pill px-4">
+                                        Post Comment
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <section class="mt-5">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="fw-bold mb-0">Related products</h2>
+            </div>
             <div class="vesitable">
                 <div class="owl-carousel vegetable-carousel justify-content-center">
-                    @forelse ($related_products as $product)
-                        <x-frontend.products.card-carousel :product="$product" />
+                    @forelse ($related_products as $relatedProduct)
+                        <x-frontend.products.market-card :product="$relatedProduct" />
                     @empty
                         <x-frontend.no-data text="No products found..." />
                     @endforelse
                 </div>
             </div>
-        </div>
-    </div>
-    <!-- Single Product End -->
+        </section>
+    </main>
+@endsection
 
+@section('scripts')
+    <script>
+        document.addEventListener('click', async function (event) {
+            const thumbnail = event.target.closest('.product-gallery-thumbnail');
+            if (thumbnail) {
+                const mainImage = document.getElementById('product-main-image');
+                if (mainImage) {
+                    mainImage.src = thumbnail.dataset.productImage;
+                }
 
+                document.querySelectorAll('.product-gallery-thumbnail').forEach(function (button) {
+                    const isActive = button === thumbnail;
+                    button.classList.toggle('is-active', isActive);
+                    button.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+                });
+            }
+
+            const copyButton = event.target.closest('.product-copy-link');
+            if (copyButton) {
+                const status = document.getElementById('product-share-status');
+                if (!navigator.clipboard) {
+                    status.textContent = 'Copy is not available in this browser.';
+                    return;
+                }
+
+                try {
+                    await navigator.clipboard.writeText(window.location.href);
+                    status.textContent = 'Link copied.';
+                } catch (error) {
+                    status.textContent = 'Could not copy the link. Copy it from the address bar.';
+                }
+            }
+        });
+    </script>
 @endsection

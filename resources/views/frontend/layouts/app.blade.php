@@ -31,6 +31,7 @@
     {{-- @vite(['resources/css/app.css']) --}}
     
     @yield('styles')
+    
 
 </head>
 
@@ -45,6 +46,16 @@
     <a href="#" class="btn btn-primary border-3 border-primary rounded-circle back-to-top"><i
             class="fa fa-arrow-up"></i></a>
 
+    <div class="toast-container product-added-toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="product-added-toast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+            <div class="toast-header bg-primary text-white">
+                <strong class="me-auto">Added to cart</strong>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"
+                    aria-label="Close"></button>
+            </div>
+            <div class="toast-body product-added-toast-message"></div>
+        </div>
+    </div>
 
     <!-- JavaScript Libraries -->
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>

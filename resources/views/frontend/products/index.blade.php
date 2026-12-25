@@ -1,225 +1,155 @@
 @extends('frontend.layouts.app')
 
-@section('styles')
-    <style>
-        .range-slider {
-            position: relative;
-            height: 24px;
-        }
-
-        .range-track,
-        .range-fill {
-            position: absolute;
-            top: 50%;
-            height: 6px;
-            transform: translateY(-50%);
-            border-radius: 3px;
-        }
-
-        .range-track {
-            width: 100%;
-            background: #dee2e6;
-        }
-
-        .range-fill {
-            background: #4f46e5;
-            /* change to your brand color */
-        }
-
-        .range-slider input[type=range] {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 24px;
-            margin: 0;
-            background: transparent;
-            pointer-events: none;
-            /* only the thumbs are clickable */
-            -webkit-appearance: none;
-            appearance: none;
-        }
-
-        .range-slider input[type=range]::-webkit-slider-runnable-track {
-            background: transparent;
-        }
-
-        .range-slider input[type=range]::-moz-range-track {
-            background: transparent;
-        }
-
-        .range-slider input[type=range]::-webkit-slider-thumb {
-            pointer-events: auto;
-            -webkit-appearance: none;
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            background: #fff;
-            border: 4px solid #4f46e5;
-            cursor: pointer;
-        }
-
-        .range-slider input[type=range]::-moz-range-thumb {
-            pointer-events: auto;
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: #fff;
-            border: 4px solid #4f46e5;
-            cursor: pointer;
-        }
-    </style>
-@endsection
-
 @section('content')
-    <!-- Single Page Header start -->
-    <div class="container-fluid page-header py-5">
-        <h1 class="text-center text-white display-6">Shop</h1>
-        <ol class="breadcrumb justify-content-center mb-0">
-            <li class="breadcrumb-item"><a href="#">Home</a></li>
-            <li class="breadcrumb-item"><a href="#">Pages</a></li>
-            <li class="breadcrumb-item active text-white">Shop</li>
-        </ol>
-    </div>
-    <!-- Single Page Header End -->
-
-
-    <!-- Fruits Shop Start-->
-    <div class="container-fluid fruite py-5">
-        <div class="container py-5">
-            <div class="row g-4">
-                <div class="col-lg-12">
-                    <div class="row g-4">
-                        <div class="col-xl-3">
-                            
-                        </div>
-                        <div class="col-6"></div>
-                        <div class="col-xl-3">
-                            <div class="bg-light ps-3 py-3 rounded d-flex justify-content-between mb-4">
-                                <label for="fruits">Default Sorting:</label>
-                                <select id="fruits" name="fruitlist" class="border-0 form-select-sm bg-light me-3"
-                                    form="fruitform">
-                                    <option value="volvo">Nothing</option>
-                                    <option value="saab">Popularity</option>
-                                    <option value="opel">Organic</option>
-                                    <option value="audi">Fantastic</option>
-                                </select>
-                            </div>
-                        </div>
+    <div class="product-catalog">
+        <div class="container">
+            <div class="product-catalog-layout">
+                <button class="btn btn-primary catalog-filter-toggle d-md-none" type="button"
+                    data-bs-toggle="offcanvas" data-bs-target="#catalogFilters"
+                    aria-controls="catalogFilters">
+                    <i class="fas fa-sliders-h me-2"></i>Filters
+                </button>
+                <aside class="catalog-sidebar offcanvas offcanvas-start" id="catalogFilters"
+                    tabindex="-1" aria-labelledby="catalogFiltersLabel">
+                    <div class="offcanvas-header d-md-none">
+                        <h2 class="offcanvas-title" id="catalogFiltersLabel">Filters</h2>
+                        <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"
+                            aria-label="Close filters"></button>
                     </div>
-                    <div class="row g-4">
-                        <div class="col-lg-3">
-                            <div class="row g-4">
-                                <div class="col-lg-12">
-                                    <div class="mb-3">
-                                        <h4>Search</h4>
-                                        <form method="GET" action="{{ route('frontend.products.index') }}">
-                                            <div class="input-group w-100 mx-auto d-flex">
-                                                <input type="search" class="form-control p-3" placeholder="keywords"
-                                                    aria-describedby="search-icon-1" name="filter[name]">
-                                                <button type="submit" id="search-icon-1" class="input-group-text p-3"><i
-                                                        class="fa fa-search"></i></button>
-                                            </div>
-                                        </form>
-                                    </div>
-                                </div>
-                                <div class="col-lg-12">
-                                    <div class="mb-3">
-                                        <h4>Categories</h4>
-                                        <ul class="list-unstyled fruite-categorie">
-                                            @forelse ($categories as $category)
-                                                <li>
-                                                    <div class="d-flex justify-content-between fruite-name">
-                                                        <a
-                                                            href="{{ route('frontend.products.index', ['filter' => ['category_id' => $category->id]]) }}"><i
-                                                                class="fas fa-apple-alt me-2"></i>{{ $category->name }}</a>
-                                                        <span>({{ $category->products_count }})</span>
-                                                    </div>
-                                                </li>
-                                            @empty
-                                            @endforelse
+                    <div class="offcanvas-body catalog-filter-offcanvas-body">
+                    <section class="catalog-filter-card">
+                        <h2 class="catalog-filter-title">Price Range</h2>
+                        <div class="catalog-filter-body">
+                            @php
+                                $minPrice = request('filter.min_price', 0);
+                                $maxPrice = request('filter.max_price', 5000);
+                            @endphp
 
-
-                                        </ul>
-                                    </div>
-                                </div>
-                                <div class="col-lg-12">
-                                    <div class="mb-3">
-                                        <h4 class="mb-2">Price</h4>
-                                        @php
-                                            $minPrice = request('filter.min_price', 0);
-                                            $maxPrice = request('filter.max_price', 5000);
-                                        @endphp
-
-                                        <form method="GET" id="priceForm" action="{{ route('frontend.products.index') }}">
-                                            <div class="row align-items-center justify-content-center">
-                                                <div class="col-8">
-                                                    <div class="range-slider mb-3">
-                                                        <div class="range-track"></div>
-                                                        <div class="range-fill" id="rangeFill"></div>
-                                                        <input type="range" id="minRange" min="0" max="5000"
-                                                            step="10" value="{{ $minPrice }}">
-                                                        <input type="range" id="maxRange" min="0" max="5000"
-                                                            step="10" value="{{ $maxPrice }}">
-                                                    </div>
-
-                                                    <div class="d-flex justify-content-between gap-3">
-                                                        <input type="number"
-                                                            class="form-control form-control-sm text-center" id="minInput"
-                                                            name="filter[min_price]" min="0" max="5000"
-                                                            step="10" value="{{ $minPrice }}">
-                                                        <input type="number"
-                                                            class="form-control form-control-sm text-center" id="maxInput"
-                                                            name="filter[max_price]" min="0" max="5000"
-                                                            step="10" value="{{ $maxPrice }}">
-                                                    </div>
-                                                </div>
-
-                                                <div class="col-4">
-                                                    <button type="submit" class="btn btn-primary">Apply</button>
-                                                </div>
-                                            </div>
-
-                                            {{-- keep other active filters when applying the price range --}}
-                                            @if (request('filter.category_id'))
-                                                <input type="hidden" name="filter[category_id]"
-                                                    value="{{ request('filter.category_id') }}">
-                                            @endif
-                                            @if (request('filter.name'))
-                                                <input type="hidden" name="filter[name]"
-                                                    value="{{ request('filter.name') }}">
-                                            @endif
-                                            @if (request('sort'))
-                                                <input type="hidden" name="sort" value="{{ request('sort') }}">
-                                            @endif
-                                        </form>
-
-                                    </div>
+                            <form method="GET" id="priceForm" action="{{ route('frontend.products.index') }}">
+                                <div class="range-slider">
+                                    <div class="range-track"></div>
+                                    <div class="range-fill" id="rangeFill"></div>
+                                    <input type="range" id="minRange" min="0" max="5000" step="10"
+                                        value="{{ $minPrice }}">
+                                    <input type="range" id="maxRange" min="0" max="5000" step="10"
+                                        value="{{ $maxPrice }}">
                                 </div>
 
+                                <div class="catalog-price-inputs d-flex justify-content-between gap-3">
+                                    <input type="number" class="form-control text-center" id="minInput"
+                                        name="filter[min_price]" min="0" max="5000" step="10"
+                                        value="{{ $minPrice }}" aria-label="Minimum price">
+                                    <input type="number" class="form-control text-center" id="maxInput"
+                                        name="filter[max_price]" min="0" max="5000" step="10"
+                                        value="{{ $maxPrice }}" aria-label="Maximum price">
+                                </div>
+                                <button type="submit" class="btn btn-primary catalog-price-apply">Apply</button>
 
-                            </div>
+                                @if (request('filter.category_id'))
+                                    <input type="hidden" name="filter[category_id]"
+                                        value="{{ request('filter.category_id') }}">
+                                @endif
+                                @if (request('filter.name'))
+                                    <input type="hidden" name="filter[name]" value="{{ request('filter.name') }}">
+                                @endif
+                                @if (request('sort'))
+                                    <input type="hidden" name="sort" value="{{ request('sort') }}">
+                                @endif
+                            </form>
                         </div>
-                        <div class="col-lg-9">
-                            <div class="row g-4 justify-content-start">
-                                @forelse ($products as $product)
-                                    <x-frontend.products.card :product="$product" class="col-md-6 col-lg-6 col-xl-4" />
+                    </section>
+
+                    <section class="catalog-filter-card">
+                        <h2 class="catalog-filter-title">Categories</h2>
+                        <div class="catalog-filter-body">
+                            <ul class="list-unstyled fruite-categorie catalog-categories">
+                                @forelse ($categories as $category)
+                                    <li>
+                                        <div class="d-flex justify-content-between fruite-name">
+                                            <a href="{{ route('frontend.products.index', ['filter' => ['category_id' => $category->id]]) }}">
+                                                <img class="category-icon me-2" src="{{ $category->icon_url }}"
+                                                    alt="">{{ $category->name }}
+                                            </a>
+                                            <span>({{ $category->products_count }})</span>
+                                        </div>
+                                    </li>
                                 @empty
-                                    <x-frontend.no-data text="No products found..." />
                                 @endforelse
-                                <x-frontend.pagination :for="$products" />
+                            </ul>
+                        </div>
+                    </section>
+
+                    <section class="catalog-filter-card">
+                        <h2 class="catalog-filter-title">Search</h2>
+                        <div class="catalog-filter-body catalog-search">
+                            <form method="GET" action="{{ route('frontend.products.index') }}">
+                                <div class="input-group w-100">
+                                    <input type="search" class="form-control" placeholder="Keywords"
+                                        aria-label="Search products" name="filter[name]"
+                                        value="{{ request('filter.name') }}">
+                                    <button type="submit" class="input-group-text" aria-label="Search">
+                                        <i class="fa fa-search" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </section>
+                    </div>
+                </aside>
+
+                <main class="catalog-results">
+                    <div class="catalog-toolbar">
+                        <div class="ms-auto catalog-toolbar-controls">
+                            {{-- <div class="catalog-toolbar-control">
+                                <label for="catalog-show">Show:</label>
+                                <select id="catalog-show" aria-label="Products to show">
+                                    <option selected>12</option>
+                                    <option>20</option>
+                                    <option>40</option>
+                                </select>
+                            </div> --}}
+                            <div class="catalog-toolbar-control">
+                                <label for="catalog-sort">Sort By:</label>
+                                <form method="GET" action="{{ route('frontend.products.index') }}">
+                                    @foreach (request()->query('filter', []) as $key => $value)
+                                        <input type="hidden" name="filter[{{ $key }}]" value="{{ $value }}">
+                                    @endforeach
+                                    <select id="catalog-sort" name="sort" aria-label="Sort products">
+                                        <option value="" @selected(!request('sort'))>Default</option>
+                                        <option value="base_price" @selected(request('sort') === 'base_price')>
+                                            Price: Low to High
+                                        </option>
+                                        <option value="-base_price" @selected(request('sort') === '-base_price')>
+                                            Price: High to Low
+                                        </option>
+                                    </select>
+                                </form>
                             </div>
                         </div>
                     </div>
-                </div>
+
+                    <div class="market-product-grid market-product-grid--catalog">
+                        @forelse ($products as $product)
+                            <x-frontend.products.market-card :product="$product" />
+                        @empty
+                            <x-frontend.no-data text="No products found..." />
+                        @endforelse
+                    </div>
+                    <div class="row">
+                        <x-frontend.pagination :for="$products" />
+                    </div>
+                </main>
             </div>
         </div>
     </div>
-    <!-- Fruits Shop End-->
 @endsection
 
 @section('scripts')
     <script>
+        document.getElementById('catalog-sort').addEventListener('change', function() {
+            this.form.submit();
+        });
+
         const minRange = document.getElementById('minRange');
         const maxRange = document.getElementById('maxRange');
         const minInput = document.getElementById('minInput');

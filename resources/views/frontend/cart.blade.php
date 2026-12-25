@@ -3,18 +3,6 @@
 @section('title', 'Cart')
 
 @section('content')
-    <!-- Single Page Header start -->
-    <div class="container-fluid page-header py-5">
-        <h1 class="text-center text-white display-6">Cart</h1>
-        <ol class="breadcrumb justify-content-center mb-0">
-            <li class="breadcrumb-item"><a href="#">Home</a></li>
-            <li class="breadcrumb-item"><a href="#">Pages</a></li>
-            <li class="breadcrumb-item active text-white">Cart</li>
-        </ol>
-    </div>
-    <!-- Single Page Header End -->
-
-
     <!-- Cart Page Start -->
     <div class="container-fluid py-5">
         <div class="container py-5">
@@ -66,9 +54,8 @@
             </div>
             <!-- Empty Cart Message -->
             <div class="empty-cart-message">
-             <div class="text-center bg-light rounded p-4 p-md-5 mx-auto" style="max-width: 720px;">
-                    <span class="d-inline-flex align-items-center justify-content-center rounded-circle bg-white text-primary shadow-sm mb-3"
-                        style="width: 80px; height: 80px;">
+             <div class="text-center bg-light rounded p-4 p-md-5 mx-auto empty-state-card">
+                    <span class="d-inline-flex align-items-center justify-content-center rounded-circle bg-white text-primary shadow-sm mb-3 empty-state-icon">
                         <i class="fas fa-shopping-basket fa-2x" aria-hidden="true"></i>
                     </span>
                     <h2 class="h3 mb-2">Your cart is waiting</h2>

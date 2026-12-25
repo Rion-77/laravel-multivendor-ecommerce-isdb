@@ -1,0 +1,15 @@
+To do:
+** Add authorization using gates and policies.
+* Add variants of products.
+* Add rating and review
+* add multiple image support for a single product.
+*add add to card toast
+
+
+Doing:
+* Complete the homepage
+* Changing the design
+
+
+Completed:
+
